@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cookie Preferences Modal</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 min-h-screen flex items-center justify-center">
+
+<!-- Open Button -->
+<button onclick="openModal()" 
+class="px-6 py-3 bg-amber-600 text-white rounded-xl shadow-lg hover:bg-amber-700 transition">
+  Manage Cookies
+</button>
+
+<!-- Overlay -->
+<div id="cookieModal" 
+class="fixed inset-0 bg-black/50 backdrop-blur-sm hidden items-center justify-center z-50">
+
+  <!-- Modal -->
+  <div id="modalContent"
+       class="bg-white w-full max-w-2xl mx-4 rounded-2xl shadow-2xl 
+              overflow-hidden transform scale-95 opacity-0 
+              transition-all duration-300">
+
+    <!-- Top Image -->
+    <div class="h-48 w-full">
+      <img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e"
+           alt="Cookies"
+           class="w-full h-full object-cover">
+    </div>
+
+    <!-- Content -->
+    <div class="p-8">
+
+      <!-- Header -->
+      <div class="flex justify-between items-center mb-4">
+        <h2 class="text-2xl font-bold text-gray-800">Cookie Preferences 🍪</h2>
+        <button onclick="closeModal()" 
+        class="text-gray-400 hover:text-gray-600 text-xl">&times;</button>
+      </div>
+
+      <p class="text-gray-500 text-sm mb-6">
+        We use cookies to enhance your browsing experience, serve personalized content,
+        and analyze our traffic. Choose your preferences below.
+      </p>
+
+      <!-- Cookie Options -->
+      <div class="space-y-6">
+
+        <!-- Essential -->
+        <div class="flex justify-between items-start">
+          <div>
+            <h4 class="font-semibold text-gray-800">Essential Cookies</h4>
+            <p class="text-sm text-gray-500">Required for core functionality.</p>
+          </div>
+          <span class="text-xs bg-green-100 text-green-600 px-3 py-1 rounded-full">
+            Always Active
+          </span>
+        </div>
+
+        <!-- Analytics -->
+        <div class="flex justify-between items-start">
+          <div>
+            <h4 class="font-semibold text-gray-800">Analytics Cookies</h4>
+            <p class="text-sm text-gray-500">Help us improve our website.</p>
+          </div>
+          <label class="relative inline-flex items-center cursor-pointer">
+            <input type="checkbox" id="analytics" class="sr-only peer">
+            <div class="w-12 h-6 bg-gray-300 rounded-full 
+                        peer-checked:bg-amber-600 transition"></div>
+            <div class="absolute left-1 top-1 w-4 h-4 bg-white rounded-full 
+                        transition peer-checked:translate-x-6"></div>
+          </label>
+        </div>
+
+        <!-- Marketing -->
+        <div class="flex justify-between items-start">
+          <div>
+            <h4 class="font-semibold text-gray-800">Marketing Cookies</h4>
+            <p class="text-sm text-gray-500">Used for advertising purposes.</p>
+          </div>
+          <label class="relative inline-flex items-center cursor-pointer">
+            <input type="checkbox" id="marketing" class="sr-only peer">
+            <div class="w-12 h-6 bg-gray-300 rounded-full 
+                        peer-checked:bg-amber-600 transition"></div>
+            <div class="absolute left-1 top-1 w-4 h-4 bg-white rounded-full 
+                        transition peer-checked:translate-x-6"></div>
+          </label>
+        </div>
+
+      </div>
+
+      <!-- Buttons -->
+      <div class="mt-8 flex justify-end gap-3">
+        <button onclick="acceptAll()" 
+        class="px-5 py-2 bg-gray-200 rounded-lg hover:bg-gray-300 transition">
+          Accept All
+        </button>
+
+        <button onclick="savePreferences()" 
+        class="px-5 py-2 bg-amber-600 text-white rounded-lg hover:bg-amber-700 transition">
+          Save Preferences
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+const modal = document.getElementById("cookieModal");
+const modalContent = document.getElementById("modalContent");
+const analytics = document.getElementById("analytics");
+const marketing = document.getElementById("marketing");
+
+// Open Modal
+function openModal() {
+  modal.classList.remove("hidden");
+  modal.classList.add("flex");
+
+  setTimeout(() => {
+    modalContent.classList.remove("scale-95", "opacity-0");
+    modalContent.classList.add("scale-100", "opacity-100");
+  }, 50);
+}
+
+// Close Modal
+function closeModal() {
+  modalContent.classList.add("scale-95", "opacity-0");
+
+  setTimeout(() => {
+    modal.classList.add("hidden");
+    modal.classList.remove("flex");
+  }, 200);
+}
+
+// Save Preferences
+function savePreferences() {
+  const preferences = {
+    analytics: analytics.checked,
+    marketing: marketing.checked
+  };
+  localStorage.setItem("cookiePreferences", JSON.stringify(preferences));
+  closeModal();
+}
+
+// Accept All
+function acceptAll() {
+  analytics.checked = true;
+  marketing.checked = true;
+  savePreferences();
+}
+
+// Auto open if no saved choice
+window.onload = function() {
+  const saved = localStorage.getItem("cookiePreferences");
+  if (saved) {
+    const prefs = JSON.parse(saved);
+    analytics.checked = prefs.analytics;
+    marketing.checked = prefs.marketing;
+  } else {
+    openModal();
+  }
+};
+</script>
+
+</body>
+</html>
